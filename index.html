@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>C172 Systems Lab — Fuel System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="headerLeft">
+      <h1>C172 Fuel System — Interactive POH Schematic</h1>
+      <p class="sub">
+        Click parts of the diagram to learn what they do, how fuel flows, and what failure look like.
+      </p>
+    </div>
+
+    <div class="controls">
+      <div class="control">
+        <label for="selectorPos">Fuel selector</label>
+        <select id="selectorPos">
+          <option value="BOTH" selected>BOTH</option>
+          <option value="LEFT">LEFT</option>
+          <option value="RIGHT">RIGHT</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label for="auxPump">Aux fuel pump</label>
+        <select id="auxPump">
+          <option value="OFF" selected>OFF</option>
+          <option value="ON">ON</option>
+        </select>
+      </div>
+
+      <button id="showFlowBtn" class="primary">Show flow path</button>
+      <button id="clearBtn">Clear</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Diagram card -->
+    <section class="diagramCard">
+      <div class="diagramHeader">
+        <div class="titleRow">
+  		<h2>Fuel System Diagram (clickable)</h2>
+	
+		  <div class="diagramTools">
+    			<button id="zoomOutBtn" type="button">−</button>
+     			<button id="zoomResetBtn" type="button">Reset</button>
+   		        <button id="zoomInBtn" type="button">+</button>
+
+                        <label class="checkbox" style="margin-left:10px;">
+      				<input type="checkbox" id="debugHotspots" />
+    			        <span>Show hotspot boxes</span>
+   		        </label>
+                  </div>
+        </div>
+        <p class="hint">
+          Debug ON shows red hotspot boxes. Also enables calibration: click anywhere on the diagram to get % coordinates.
+        </p>
+      </div>
+
+     <div class="diagramWrap" id="diagramWrap">
+  <div class="diagramScene" id="diagramScene">
+    <img id="fuelDiagram" src="c172_fuel_system_fig7-6_sheet1.png" alt="C172S POH fuel system schematic" />
+    <canvas id="flowCanvas"></canvas>
+
+    <!-- Hotspots -->
+    <button class="hotspot" data-id="LEFT_TANK" aria-label="Left fuel tank"></button>
+    <button class="hotspot" data-id="RIGHT_TANK" aria-label="Right fuel tank"></button>
+    <button class="hotspot circle" data-id="SELECTOR_VALVE" aria-label="Fuel selector valve"></button>
+    <button class="hotspot" data-id="RESERVOIR_TANK" aria-label="Fuel reservoir tank"></button>
+    <button class="hotspot" data-id="AUX_PUMP" aria-label="Auxiliary fuel pump"></button>
+    <button class="hotspot" data-id="FUEL_SHUTOFF" aria-label="Fuel shutoff valve"></button>
+    <button class="hotspot" data-id="FUEL_STRAINER" aria-label="Fuel strainer"></button>
+    <button class="hotspot" data-id="ENGINE_PUMP" aria-label="Engine-driven fuel pump"></button>
+    <button class="hotspot" data-id="FUEL_AIR_UNIT" aria-label="Fuel/air control unit"></button>
+    <button class="hotspot circle" data-id="DISTRIBUTION_VALVE" aria-label="Fuel distribution valve"></button>
+    <button class="hotspot" data-id="VENT_LINE" aria-label="Fuel venting system"></button>
+    <button class="hotspot" data-id="DRAINS" aria-label="Drain valves"></button>
+  </div>
+</div>
+
+      <div class="legend">
+        <h3>Legend</h3>
+        <ul>
+          <li><span class="swatch swatchActive"></span> Selected component</li>
+          <li><span class="swatch swatchFlow"></span> Flow highlight (boxes + arrows)</li>
+          <li><span class="swatch swatchHover"></span> Hover</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Info panel -->
+    <aside class="infoCard">
+      <h2 id="panelTitle">System Overview</h2>
+
+      <div class="pillRow" id="pillRow"></div>
+
+      <div class="infoBlock">
+        <h3>What it is</h3>
+        <p id="whatItIs">
+          The C172 fuel system uses two vented wing tanks feeding a selector valve and reservoir tank,
+          then downstream through pumps/valves/filters to the engine’s metering and distribution system.
+        </p>
+      </div>
+
+      <div class="infoBlock">
+        <h3>How it behaves</h3>
+        <p id="howItBehaves">
+          Click a component to see its job, dependencies, and common Failures. Use “Show flow path” to visualize the current configuration.
+        </p>
+      </div>
+
+      <div class="infoBlock">
+        <h3>Common Failures</h3>
+        <ul id="Failures">
+          <li>Use “Show flow path” to reason about what breaks downstream if a component fails.</li>
+        </ul>
+      </div>
+
+      <div class="infoBlock">
+        <h3>Checkride knowledge</h3>
+        <ul id="checkrideKnowledge">
+          <li class="muted">Add checkride-specific notes here (limitations, oral-answer bullets, and common examiner prompts).</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    Built for learning: cause → effect, flow dependencies, and decision thinking.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
